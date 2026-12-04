@@ -1,50 +1,88 @@
-/* 학습 목표
-   - 앞에서 배운 Media Query 를 내 페이지에 적용한 뒤 GitHub Pages 로 배포할 수 있다.
-   - 배포한 주소를 스마트폰으로 열어 반응형이 동작하는지 확인할 수 있다.
-   실습 TODO : 1개 */
-
-body {
-  font-family: "Malgun Gothic", sans-serif;
-  margin: 0;
-  color: #24292f;
+/* 기본 스타일: 모바일 우선 */
+:root { --ink:#17243a; --muted:#53647a; --accent:#2457a7; --line:#dce3ed; --soft:#f3f6fa; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:24px; }
+body { margin:0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color:var(--ink); background:#fff; line-height:1.75; word-break:keep-all; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible { outline:3px solid #5289df; outline-offset:4px; }
+.wrap,.nav { width:min(1120px, calc(100% - 40px)); margin:auto; }
+header { border-bottom:1px solid var(--line); background:#fff; }
+.nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:18px 0; }
+.logo { font-size:26px; font-weight:900; letter-spacing:-2px; }
+.logo span,h1 span { color:var(--accent); }
+nav { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; font-weight:700; }
+nav a:hover,.project-link:hover { color:var(--accent); text-decoration:underline; }
+.hero { background:linear-gradient(135deg,#f7f9fc,#eaf0f8); padding:64px 0; }
+.hero-layout { display:grid; gap:32px; align-items:center; }
+.eyebrow { color:var(--accent); font-size:11px; font-weight:800; letter-spacing:1.6px; margin:0 0 12px; }
+h1,h2,h3,h4,p { margin-top:0; }
+h1 { font-size:clamp(54px,9vw,100px); line-height:1.1; letter-spacing:-5px; margin-bottom:24px; }
+.hero h2 { font-size:clamp(24px,4vw,40px); line-height:1.45; letter-spacing:-1.5px; margin-bottom:18px; }
+.intro,.muted { color:var(--muted); max-width:650px; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.button { display:inline-block; background:var(--ink); color:white; padding:11px 20px; border:1px solid var(--ink); border-radius:6px; font-size:14px; font-weight:700; }
+.button.secondary { background:transparent; color:var(--ink); }
+.button:hover { opacity:.8; }
+.profile { background:#ffffffb5; border:1px solid var(--line); border-radius:12px; padding:24px; }
+.profile h3 { margin-bottom:0; font-size:24px; }
+.profile p:last-child { margin-bottom:0; }
+hr { border:0; border-top:1px solid var(--line); margin:22px 0; }
+.section { padding-top:64px; padding-bottom:64px; }
+.section-title { font-size:clamp(32px,5vw,48px); line-height:1.2; letter-spacing:-2px; margin-bottom:12px; }
+.featured { display:grid; margin-top:28px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.project-main { padding:28px; }
+.project-main h3 { font-size:32px; letter-spacing:-1px; margin-bottom:10px; }
+.project-main p:not(.eyebrow),.details p,.card p:not(.eyebrow) { color:var(--muted); font-size:14px; }
+.tags { display:flex; flex-wrap:wrap; gap:7px; margin:18px 0; }
+.tags span { background:var(--soft); border:1px solid var(--line); padding:3px 9px; border-radius:4px; font-size:11px; font-weight:700; }
+.project-link { color:var(--accent); font-size:14px; font-weight:700; }
+.project-visual { background:#17243a; color:#fff; padding:28px; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+.visual-label { font-size:10px; letter-spacing:1.5px; color:#b9cce9; margin:0; }
+.architecture { display:grid; justify-items:center; gap:5px; }
+.architecture span,.query span,.joined { background:#263c59; border:1px solid #526c90; border-radius:6px; padding:8px 12px; text-align:center; font-size:13px; }
+.architecture span { width:min(100%,240px); }
+.architecture b { color:#9abcf0; line-height:1; }
+.integrations { text-align:center; font-size:11px; color:#b9cce9; }
+.query { display:flex; flex-wrap:wrap; gap:6px; }
+.query span { flex:1; font-size:11px; }
+.joined { background:#294c62; }
+.project-visual small { color:#b9cce9; font-size:10px; }
+.details { display:grid; gap:18px; padding:24px 28px; border-top:1px solid var(--line); }
+.details h4 { font-size:14px; margin-bottom:6px; }
+.details p { margin:0; }
+.subheading { margin:44px 0 16px; font-size:23px; }
+.cards { display:flex; flex-wrap:wrap; gap:20px; }
+.card { width:100%; padding:24px; border:1px solid var(--line); border-radius:12px; background:white; }
+.card h3 { font-size:20px; margin-bottom:10px; }
+.card .tags { margin-bottom:0; }
+.tinted { background:var(--soft); }
+.tinted .cards { margin-top:28px; }
+.timeline { margin-top:24px; border-top:1px solid var(--line); }
+.timeline div { display:grid; gap:4px; padding:18px 0; border-bottom:1px solid var(--line); }
+time { color:var(--muted); font-size:13px; }
+footer { background:var(--ink); color:white; padding:48px 0 24px; }
+footer .eyebrow { color:#b9cce9; }
+footer h2 { font-size:36px; margin-bottom:0; }
+footer a { text-decoration:underline; }
+.copyright { margin:36px 0 0; font-size:12px; color:#b9cce9; }
+/* Media Query: 480px 이상에서 카드 3열 */
+@media (min-width:480px) {
+  .card { width:calc((100% - 40px) / 3); padding:14px; }
+  .card h3 { font-size:16px; overflow-wrap:anywhere; }
+  .card .eyebrow { letter-spacing:.5px; }
 }
-
-header {
-  padding: 20px 40px;
-  background-color: #dfe7f5;
+/* 넓은 화면: 대표 프로젝트 및 상세 설명을 가로 배치 */
+@media (min-width:768px) {
+  .wrap,.nav { width:min(1120px, calc(100% - 80px)); }
+  nav { gap:28px; font-size:14px; }
+  .hero { padding:100px 0; }
+  .hero-layout { grid-template-columns:2fr 1fr; gap:60px; }
+  .section { padding-top:88px; padding-bottom:88px; }
+  .featured { grid-template-columns:1.15fr 1fr; }
+  .project-main,.project-visual { padding:36px; }
+  .details { grid-column:1/-1; grid-template-columns:repeat(3,1fr); padding:28px 36px; }
+  .card { padding:24px; }
+  .card h3 { font-size:20px; }
+  .timeline div { grid-template-columns:220px 1fr; align-items:center; }
 }
-
-.logo {
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.hero {
-  padding: 60px 40px;
-  background-color: #f6f8fa;
-}
-
-.cards {
-  display: flex;
-  /* 한 줄에 다 안 들어가면 다음 줄로 넘김 */
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 40px;
-}
-
-.card {
-  /* 기본(모바일): 카드 하나가 한 줄 전체 */
-  width: 100%;
-  /* 테두리(border)까지 width 안에 포함 */
-  box-sizing: border-box;
-  padding: 40px 0;
-  text-align: center;
-  border: 2px solid #d6d8dd;
-  border-radius: 12px;
-}
-
-/* [실습 포인트/힌트]
-   - 지금은 PC 에서도 카드가 세로로 1개씩 쌓임
-   - 480px 이상에서 한 줄에 3개가 되도록 .card 의 width 를 바꾸기 (3개 + 간격 2개 => 30%)
-   - Media Query 실습 파일(01_media_query.css)의 @media 블록 모양 참고 */
-/* TODO 1: @media (min-width: 480px) 블록 작성 */
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
