@@ -210,3 +210,50 @@ footer {
   html { scroll-behavior: auto; }
   .hero { animation: none; }
 }
+
+/* Profile and project logos */
+.hero {
+  display: flow-root;
+}
+
+.profile-link {
+  float: right;
+  margin: 0 0 24px 32px;
+}
+
+.profile-image {
+  display: block;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.project-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+  object-fit: contain;
+}
+
+.damoa-logo {
+  width: 85px;
+}
+
+.onda-logo {
+  width: 150px;
+}
+
+@media (max-width: 700px) {
+  .profile-link {
+    float: none;
+    display: inline-block;
+    margin: 0 0 12px;
+  }
+
+  .profile-image {
+    width: 120px;
+    height: 120px;
+  }
+}
