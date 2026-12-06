@@ -3,89 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="백엔드 개발자 고근우의 프로젝트와 문제 해결 경험">
   <title>고근우 | Backend Developer</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
 </head>
 <body>
   <header>
-    <a class="logo" href="#">geunwoo.</a>
-    <nav aria-label="메인 메뉴">
+    <a class="logo" href="#">Geunwoo Ko</a>
+    <nav>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="https://github.com/gkw314">GitHub ↗</a>
     </nav>
   </header>
+
   <main>
     <section class="hero">
-      <p class="eyebrow">PYTHON BACKEND DEVELOPER</p>
-      <h1>안녕하세요, 고근우입니다<span>.</span></h1>
-      <p>Python과 Django를 중심으로 웹 서비스를 개발합니다. 학원 행정과 사업체 운영 경험을 바탕으로 사용자가 실제로 필요로 하는 기능을 고민합니다.</p>
-      <p>개인 프로젝트에서는 기획부터 배포까지, 팀 프로젝트에서는 API 설계와 데이터 조회 개선을 경험했습니다. 현재 SSAFY에서 AI 서비스 개발을 학습하고 있습니다.</p>
-      <a href="mailto:gkw0314@naver.com">Email ↗</a> · <a href="https://github.com/gkw314">GitHub ↗</a>
+      <p class="eyebrow">Backend Developer</p>
+      <h1>안녕하세요,<br>백엔드 개발자 고근우입니다.</h1>
+      <p><a href="mailto:gkw0314@naver.com">Email</a> · <a href="https://github.com/gkw314">GitHub ↗</a></p>
+      <h3>실제 업무에서 필요한 기능을 개발합니다.</h3>
+      <ul>
+        <li>학원 행정과 개인사업체 운영 경험을 바탕으로 사용자와 운영자의 요구를 함께 고려합니다.</li>
+        <li>요리학원 웹 서비스를 혼자 기획하고 개발하여 실제 운영 환경에 배포했습니다.</li>
+      </ul>
+      <h3>기능이 동작하는 이유와 실패하는 원인을 이해하려고 합니다.</h3>
+      <ul>
+        <li>API의 데이터 흐름, 예외 상황, 불필요한 DB 조회를 살펴보고 개선합니다.</li>
+        <li>필요한 기술을 학습하고 팀원과 구현 방향을 공유하며 서비스를 완성합니다.</li>
+      </ul>
     </section>
+
     <section id="projects">
       <h2>Projects<span>.</span></h2>
       <article class="project">
         <aside>
-          <p class="eyebrow">01 / PERSONAL</p>
           <h3>다모아 요리학원</h3>
-          <p>2025.07 – 2025.09<br>1인 개발 · 실서비스</p>
-          <p class="stack">Django / DRF / PostgreSQL / React / Cloudinary</p>
-          <a href="https://github.com/damoacook">Repository ↗</a>
+          <p>2025.07 – 2025.09</p>
+          <p>개인 프로젝트 · 1인 개발</p>
+          <a href="https://github.com/damoacook">GitHub ↗</a>
         </aside>
         <div class="content">
-          <h4>학원 운영 업무를 웹 서비스로 연결했습니다.</h4>
-          <p>행정 업무 경험을 바탕으로 강의 안내, 국비지원 과정 조회, 수강 문의 및 콘텐츠 관리 기능을 개발했습니다. 요구사항 분석부터 데이터 모델링, 화면 구현, 배포까지 직접 담당했습니다.</p>
-          <h4>이메일 발송 실패와 문의 데이터 보존</h4>
-          <p>이메일만으로 문의를 전달하면 SMTP 오류 시 문의를 확인하지 못할 수 있습니다. 문의 원본을 PostgreSQL에 저장하고 이메일은 알림 수단으로 분리했습니다. 발송 실패와 데이터 보존을 별개의 문제로 다룰 수 있도록 구성했습니다.</p>
-          <div class="flow"><span>문의 요청</span><b>→</b><span>서버 검증</span><b>→</b><span>DB 저장</span><b>→</b><span>SMTP 알림</span></div>
-          <h4>반복적인 문의 요청을 서버에서 제어</h4>
-          <p>화면에서 버튼을 비활성화하는 방식만으로는 직접 API 요청을 막을 수 없습니다. 60초 이내 중복 검증과 IP별 10분당 5회 제한을 서버에 적용해 반복 접수를 제한했습니다. 이 수치는 개선율이 아닌 요청 제어 정책입니다.</p>
-          <h4>공공데이터를 사용자에게 필요한 정보로 가공</h4>
-          <p>HRD-Net 응답에서 종료된 교육과정을 제외하고 일정과 잔여 기간을 계산해 모집 상태를 제공했습니다. 원본 데이터를 그대로 표시하는 대신 화면에서 필요한 정보를 API 응답으로 구성했습니다.</p>
-          <h4>기술 선택과 운영 편의성</h4>
-          <p>Django의 ORM과 관리자 기능은 별도 관리 화면 개발 부담을 줄이는 데 활용했습니다. React Query로 서버 데이터의 조회 상태를 관리하고 Cloudinary로 이미지 관리를 분리했습니다. 운영자가 직접 강의 정보를 등록하고 수정할 수 있도록 구성했습니다.</p>
+          <p class="summary">학원 행정 경험을 바탕으로 강의 안내, 국비지원 과정 조회, 수강 문의를 하나의 웹 서비스로 구현했습니다. 기획부터 DB 설계, API, 화면 개발, 배포 및 운영까지 담당했습니다.</p>
+          <p class="stack">Python · Django · DRF · PostgreSQL · React · Cloudinary</p>
+          <h4>이메일 발송에 실패해도 문의 원본이 남도록 개선했습니다.</h4>
+          <ul>
+            <li><strong>SMTP 발송 실패에 따른 문의 유실 위험</strong>을 고려해 저장과 알림의 역할을 분리했습니다.
+              <ul>
+                <li>문의 원본은 PostgreSQL에 저장하고, 이메일은 운영자에게 전달하는 알림 수단으로 사용했습니다.</li>
+                <li>발송 실패 상황에서도 저장된 문의를 확인할 수 있는 구조를 마련했습니다.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>중복 문의와 과도한 요청을 서버에서 제한했습니다.</h4>
+          <ul>
+            <li>화면의 제출 버튼 제어만으로는 API에 직접 전달되는 반복 요청을 제한하기 어렵습니다.
+              <ul>
+                <li><strong>60초</strong> 이내 중복 요청을 검증하도록 구현했습니다.</li>
+                <li>IP별 <strong>10분당 5회</strong> 요청 제한을 적용했습니다.</li>
+                <li>반복적인 문의 접수와 불필요한 알림 발송을 제어할 수 있도록 구성했습니다.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>외부 교육과정 데이터를 모집 상태 중심으로 가공했습니다.</h4>
+          <ul>
+            <li>HRD-Net 원본 데이터만으로는 현재 모집 중인 과정을 바로 파악하기 어렵습니다.
+              <ul>
+                <li>종료된 과정을 제외하고 강의 일정과 잔여 기간을 계산했습니다.</li>
+                <li>모집 상태를 API 응답으로 제공하여 화면에서 필요한 정보를 바로 표시할 수 있도록 구현했습니다.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>비개발자도 강의 정보를 직접 관리할 수 있도록 구성했습니다.</h4>
+          <ul>
+            <li>1인 개발 환경에서 별도의 관리 화면을 구축하는 부담을 줄이기 위해 Django Admin과 ORM을 활용했습니다.</li>
+            <li>운영자가 소스코드를 수정하지 않고 강의 정보를 등록하고 수정할 수 있도록 구현했습니다.</li>
+            <li>React Query로 서버 데이터의 조회 상태를 관리하고 Cloudinary로 이미지 관리를 분리했습니다.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <aside>
+          <h3>ONDA</h3>
+          <p>2025.05 – 2025.06</p>
+          <p>9인 팀 · 백엔드 담당</p>
+          <a href="https://github.com/09OndaProject">GitHub ↗</a>
+        </aside>
+        <div class="content">
+          <p class="summary">시니어 사용자의 지역 기반 교류와 모임 참여를 지원하는 서비스입니다. 프론트엔드 4명, 백엔드 5명 중 백엔드 개발자로 리뷰 및 지역 정보 API를 담당했습니다.</p>
+          <p class="stack">Python · Django · DRF · PostgreSQL · Git</p>
+          <h4>리뷰 목록 조회에서 반복되는 연관 객체 쿼리를 줄였습니다.</h4>
+          <ul>
+            <li>리뷰 직렬화 과정에서 외래키 관계의 객체에 접근할 때 추가 조회가 발생하는 문제를 개선했습니다.
+              <ul>
+                <li>단일 값 관계를 SQL JOIN으로 함께 조회할 수 있는 <code>select_related()</code>를 적용했습니다.</li>
+                <li>리뷰별로 연관 객체를 개별 조회하는 대신 함께 가져오도록 변경했습니다.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>계층형 지역 정보 조회에서 불필요한 DB 접근을 제거했습니다.</h4>
+          <ul>
+            <li>지역 데이터를 재귀 직렬화할 때 하위 지역의 존재 여부를 확인하는 <code>exists()</code>가 반복 실행되는 문제를 발견했습니다.
+              <ul>
+                <li>상위·하위 지역의 <strong>2단계</strong> 구조를 재귀 직렬화하고 불필요한 존재 확인 호출을 제거했습니다.</li>
+                <li>반복적인 존재 확인 쿼리를 줄여 N+1 문제를 개선했습니다.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>리뷰 작성 정책을 API에서 검증하도록 구현했습니다.</h4>
+          <ul>
+            <li>단순 CRUD만으로는 모임 참여 여부와 작성 가능 기간을 보장할 수 없습니다.
+              <ul>
+                <li>모임 참여 여부와 작성 가능 기간 <strong>14일</strong>, 수정·삭제 가능 기간 <strong>7일</strong>을 서버에서 검증했습니다.</li>
+                <li>화면의 버튼 노출 여부와 관계없이 API에서 서비스 정책을 적용하도록 구성했습니다.</li>
+              </ul>
+            </li>
+            <li>리뷰 목록은 페이지당 <strong>6건</strong>으로 제공하고, ORM의 <code>Avg</code>, <code>Count</code>를 활용해 평균 평점과 리뷰 수를 집계했습니다.</li>
+          </ul>
+          <h4>프론트엔드와 백엔드가 연결되는 협업을 경험했습니다.</h4>
+          <ul>
+            <li>담당 API의 요청·응답 구조를 프론트엔드와 연결하고 Git 기반으로 기능을 통합했습니다.</li>
+            <li>업무 방식에 대한 의견 차이는 상대방의 선택 이유를 먼저 듣고 프로젝트 목표와 일정을 기준으로 조율했습니다.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="ai">
+      <h2>AI & Learning<span>.</span></h2>
+      <article class="project">
+        <aside><h3>AI 도서 추천</h3><p>2026.11 · 2인 프로젝트</p></aside>
+        <div class="content">
+          <p class="stack">Django · FastAPI · SSAFY GMS</p>
+          <h4>웹 서버와 AI API 호출의 역할을 분리했습니다.</h4>
+          <ul>
+            <li>Django와 FastAPI 프록시 서버를 연동하는 구조를 활용했습니다.</li>
+            <li>필수 입력값 및 최대 <strong>300자</strong> 제한, Guardrail 기반 요청 검증을 구성했습니다.</li>
+            <li>HTTP 422·503 오류를 경험하며 필수 요청 필드와 서버 간 통신 과정을 분석했습니다.</li>
+          </ul>
         </div>
       </article>
       <article class="project">
-        <aside>
-          <p class="eyebrow">02 / TEAM</p>
-          <h3>ONDA</h3>
-          <p>2025.05 – 2025.06<br>9인 팀 · 백엔드</p>
-          <p class="stack">Python / Django ORM / DRF / PostgreSQL</p>
-          <a href="https://github.com/09OndaProject">Repository ↗</a>
-        </aside>
+        <aside><h3>공연·전시 AI 플래너</h3><p>2026.11 · 개인 프로젝트</p></aside>
         <div class="content">
-          <h4>시니어의 지역 기반 교류를 지원하는 플랫폼</h4>
-          <p>프론트엔드 4명, 백엔드 5명으로 구성된 팀에서 리뷰 CRUD, 지역 정보 API, 데이터 조회 개선을 담당했습니다.</p>
-          <h4>리뷰 목록의 반복적인 연관 객체 조회 개선</h4>
-          <p>리뷰 목록을 직렬화할 때 외래키로 연결된 객체를 개별 조회하면 추가 쿼리가 발생합니다. 단일 값 관계를 SQL JOIN으로 함께 가져오는 select_related()를 적용해 반복 조회를 줄였습니다.</p>
-          <div class="comparison"><div><small>BEFORE</small><p>리뷰 조회 → 연관 객체별 추가 조회</p></div><div><small>AFTER</small><p>리뷰와 연관 객체를 JOIN으로 조회</p></div></div>
-          <h4>계층형 지역 정보의 불필요한 조회 제거</h4>
-          <p>지역 데이터를 재귀적으로 직렬화하는 과정에서 하위 데이터의 존재 여부를 확인하는 exists()가 반복 호출되었습니다. 불필요한 존재 확인을 제거해 DB 접근을 줄였습니다. 재귀 직렬화 자체가 모든 N+1 문제를 해결하는 것은 아니므로 전체 쿼리 수는 별도 검증이 필요합니다.</p>
-          <h4>리뷰 정책을 서버에서 검증</h4>
-          <p>모임 참여 여부와 작성 가능 기간 14일, 수정·삭제 가능 기간 7일을 검증했습니다. 화면의 버튼 노출 여부에 의존하지 않고 API에서 서비스 정책을 적용했습니다. 목록은 페이지당 6건으로 제공하고 평균 평점과 리뷰 수를 집계했습니다.</p>
-          <h4>협업</h4>
-          <p>프론트엔드와 API 인터페이스를 협의하고 Git 기반으로 담당 기능을 통합했습니다.</p>
-          <p class="note">정량적 쿼리 감소율 및 응답 시간은 측정 자료 확보 후 추가할 예정입니다.</p>
+          <p class="stack">FastAPI · LangGraph · 외부 API</p>
+          <h4>실제 데이터를 근거로 추천하는 AI 흐름을 설계했습니다.</h4>
+          <ul>
+            <li>LLM 자체 지식만으로 실제 공연 일정과 장소를 확인하기 어려운 문제를 고려했습니다.</li>
+            <li>KOPIS, 문화포털, 카카오 로컬 등 <strong>3종 외부 API</strong>를 활용하는 구조를 설계했습니다.</li>
+            <li>일정·예산·지역 조건을 비교하고 미충족 시 재탐색하는 LangGraph 워크플로를 설계했습니다.</li>
+          </ul>
         </div>
       </article>
-      <h2 class="subheading">AI & Learning<span>.</span></h2>
-      <div class="cards">
-        <article class="card"><h3>AI 도서 추천</h3><p class="stack">Django / FastAPI / GMS</p><p>웹 요청과 AI 호출을 분리하는 프록시 구조를 활용했습니다. 입력값 및 Guardrail 검증, LLM 요청 형식과 서버 통신 오류 분석을 경험했습니다.</p></article>
-        <article class="card"><h3>공연·전시 AI 플래너</h3><p class="stack">FastAPI / LangGraph</p><p>공공데이터를 기반으로 일정, 지역, 예산을 비교하고 조건 미충족 시 재탐색하는 워크플로를 설계했습니다.</p></article>
-        <article class="card"><h3>INDUSTRY RADAR</h3><p class="stack">진행 중 · Django / Vue</p><p>OpenDART 사업보고서를 기반으로 유사 기업의 사업 변화 사례를 탐색하는 서비스입니다. RAG는 계획 단계로 구분합니다.</p></article>
-      </div>
+      <article class="project">
+        <aside><h3>INDUSTRY RADAR</h3><p>진행 중</p></aside>
+        <div class="content">
+          <h4>기업의 신사업 발굴을 지원하는 서비스</h4>
+          <ul>
+            <li>OpenDART 사업보고서를 기반으로 유사 기업의 사업 변화 사례를 탐색하는 서비스 기획.</li>
+            <li>Django, Vue 및 문서 기반 RAG 검색 구조를 검토 중입니다.</li>
+          </ul>
+        </div>
+      </article>
     </section>
+
     <section id="experience">
-      <h2>Experience<span>.</span></h2>
-      <dl><dt>2026.07 – 현재</dt><dd>SSAFY 16기 Python 트랙</dd><dt>2026.09 – 2026.10</dt><dd>SSAFY AI 에버랜드 퀘스트 본선 진출</dd><dt>2024.12 – 2025.07</dt><dd>오즈코딩스쿨 백엔드 과정</dd><dt>2023.12 – 종료일 확인 중</dt><dd>라원출판사 운영</dd><dt>2022.12 – 2023.08</dt><dd>다모아 요리학원 행정 보조</dd><dt>2017.03 – 2023.02</dt><dd>계명대학교 경영정보학과</dd></dl>
-      <h2>Skills<span>.</span></h2>
-      <p>Backend — Python, Django, DRF, PostgreSQL</p>
-      <p>Web — React, JavaScript, Vue, Git, Postman</p>
-      <p>AI — FastAPI, LLM API, LangGraph</p>
+      <h2>Experience & Education<span>.</span></h2>
+      <dl>
+        <dt>2026.07 – 현재</dt><dd>SSAFY 16기 Python 트랙</dd>
+        <dt>2026.09 – 2026.10</dt><dd>SSAFY AI 에버랜드 퀘스트 본선 진출</dd>
+        <dt>2024.12 – 2025.07</dt><dd>오즈코딩스쿨 백엔드 과정</dd>
+        <dt>2023.12 시작</dt><dd>라원출판사 운영</dd>
+        <dt>2022.12 – 2023.08</dt><dd>다모아 요리학원 행정 보조</dd>
+        <dt>2017.03 – 2023.02</dt><dd>계명대학교 경영정보학과</dd>
+      </dl>
     </section>
   </main>
-  <footer><a href="mailto:gkw0314@naver.com">Contact ↗</a><span>© 2026 Geunwoo Ko</span></footer>
+  <footer><a href="https://github.com/gkw314">GitHub ↗</a> · <a href="mailto:gkw0314@naver.com">Email</a></footer>
 </body>
 </html>
